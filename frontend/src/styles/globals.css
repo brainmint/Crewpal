@@ -1,0 +1,198 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  /* CREWPAL Brand Colors - extracted from design mockups in CREWPAL */
+  
+  /* Warm cream background */
+  --color-cream-50: #fdf8e8;
+  --color-cream-100: #faf5e4;
+  --color-cream-200: #f5edcf;
+  --color-cream-300: #ede4b8;
+
+  /* Primary Dark Green (nav, buttons, headings) */
+  --color-forest-50: #e8f0ec;
+  --color-forest-100: #c5d8cd;
+  --color-forest-200: #9ebfad;
+  --color-forest-300: #6d9e82;
+  --color-forest-400: #4a8466;
+  --color-forest-500: #2d6b4a;
+  --color-forest-600: #1f4d35;
+  --color-forest-700: #1a3a2a;
+  --color-forest-800: #142d21;
+  --color-forest-900: #0e2018;
+
+  /* Olive / Sage Green (cards, table headers) */
+  --color-olive-50: #f4f5ed;
+  --color-olive-100: #e5e8d5;
+  --color-olive-200: #d4d9b8;
+  --color-olive-300: #b8c094;
+  --color-olive-400: #a0ab78;
+  --color-olive-500: #8b9a6d;
+  --color-olive-600: #6e7a55;
+  --color-olive-700: #556042;
+  --color-olive-800: #3c4430;
+  --color-olive-900: #252a1e;
+
+  /* Dusty Rose / Pink (accent cards, avatars, calendar) */
+  --color-rose-50: #faf0f0;
+  --color-rose-100: #f2dcdc;
+  --color-rose-200: #e8c5c5;
+  --color-rose-300: #d4a0a0;
+  --color-rose-400: #c48888;
+  --color-rose-500: #b07070;
+  --color-rose-600: #995c5c;
+  --color-rose-700: #7a4949;
+  --color-rose-800: #5c3636;
+  --color-rose-900: #3d2424;
+
+  /* Teal / Dark Blue-Green (stat cards) */
+  --color-teal-50: #e6f2f2;
+  --color-teal-100: #c0dfdf;
+  --color-teal-200: #8fc4c3;
+  --color-teal-300: #5da8a7;
+  --color-teal-400: #388f8e;
+  --color-teal-500: #1a6b6a;
+  --color-teal-600: #155756;
+  --color-teal-700: #104342;
+  --color-teal-800: #0b2f2f;
+  --color-teal-900: #061c1c;
+
+  /* Mockup specific color aliases mapped to CREWPAL design tokens */
+  --color-Beige: var(--color-cream-100);
+  --color-Dark-Green: var(--color-forest-700);
+  --color-MossGreen: var(--color-olive-500);
+  --color-Moss-Green: var(--color-olive-200);
+  --color-Rosy-brown: var(--color-rose-300);
+  --color-Pink-Beige: var(--color-cream-50);
+  --color-Midnight-Green: var(--color-forest-900);
+
+  --font-sans: "Inter", "Roboto", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html, body {
+    @apply bg-cream-100 text-forest-900 antialiased font-sans h-full w-full m-0 p-0;
+  }
+  
+  #root {
+  @apply min-h-screen w-full;
+}
+}
+
+/* Custom scrollbar for the dynamic task list container */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: var(--color-forest-300);
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-forest-400);
+}
+
+/* Kanban Drag-and-Drop Utilities */
+[draggable="true"] {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Kanban column drop zone pulse animation */
+@keyframes kanban-drop-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(26, 58, 42, 0.2); }
+  50% { shadow: 0 0 0 8px rgba(26, 58, 42, 0); }
+}
+
+.kanban-drop-active {
+  animation: kanban-drop-pulse 1.2s ease-in-out infinite;
+}
+
+/* Smooth card lift effect on hover */
+.kanban-card {
+  transition: box-shadow 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+}
+
+.kanban-card:hover {
+  box-shadow: 0 4px 12px rgba(14, 32, 24, 0.12);
+}
+
+/* Priority badge styles */
+.priority-high { background-color: var(--color-rose-200); color: var(--color-rose-800); }
+.priority-medium { background-color: var(--color-olive-200); color: var(--color-olive-800); }
+.priority-low { background-color: var(--color-cream-200); color: var(--color-forest-700); }
+
+/* ─── Toast Animations ───────────────────────────────────────────── */
+@keyframes toast-enter {
+  0% { opacity: 0; transform: translateX(100%) scale(0.95); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes toast-exit {
+  0% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateX(100%); }
+}
+
+.toast-enter {
+  animation: toast-enter 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ─── Modal Animations ───────────────────────────────────────────── */
+@keyframes modal-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-scale-in {
+  0% { opacity: 0; transform: scale(0.9) translateY(20px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-backdrop-animate {
+  animation: modal-backdrop-in 0.2s ease-out forwards;
+}
+
+.modal-content-animate {
+  animation: modal-scale-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ─── Card Stagger Animations ────────────────────────────────────── */
+@keyframes card-fade-up {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.card-animate {
+  animation: card-fade-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ─── Slide Down (for dropdowns, menus) ──────────────────────────── */
+@keyframes slide-down {
+  0% { opacity: 0; transform: translateY(-8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.slide-down-animate {
+  animation: slide-down 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ─── Shimmer Loading Skeleton ───────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, var(--color-cream-200) 25%, var(--color-cream-100) 50%, var(--color-cream-200) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+/* ─── No Scrollbar Utility ───────────────────────────────────────── */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
